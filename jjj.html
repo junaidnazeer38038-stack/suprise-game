@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:black;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* Start */
+#startScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:10;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  background:#ff4081;
+  color:white;
+  font-size:18px;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+/* Curtains */
+.curtain{
+  position:fixed;
+  width:50%;
+  height:100%;
+  background:#111;
+  top:0;
+}
+.left{left:0;}
+.right{right:0;}
+
+.openLeft{animation:openL 2s forwards;}
+.openRight{animation:openR 2s forwards;}
+
+@keyframes openL{to{transform:translateX(-100%);}}
+@keyframes openR{to{transform:translateX(100%);}}
+
+/* Message */
+#message{
+  position:absolute;
+  top:25%;
+  width:100%;
+  font-size:32px;
+  opacity:0;
+  transition:1s;
+}
+
+/* Gallery */
+.gallery{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.gallery img{
+  width:120px;
+  height:120px;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+/* Letter Button */
+#letterBtn{
+  position:absolute;
+  top:55%;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+}
+
+/* Love Letter Popup */
+#letterBox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.letter{
+  width:80%;
+  max-width:400px;
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:15px;
+  animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  color:red;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Start -->
+<div id="startScreen">
+  <h1>🎁 Special Surprise</h1>
+  <button onclick="start()">Open</button>
+</div>
+
+<!-- Curtains -->
+<div class="curtain left" id="left"></div>
+<div class="curtain right" id="right"></div>
+
+<!-- Message -->
+<div id="message">Happy Birthday Eman ❤️</div>
+
+<!-- Letter Button -->
+<button id="letterBtn" onclick="openLetter()">💌 Read Love Letter</button>
+
+<!-- Gallery -->
+<div class="gallery">
+  <img src="images/pic1.jpg">
+  <img src="images/pic2.jpg">
+  <img src="images/pic3.jpg">
+</div>
+
+<!-- Love Letter -->
+<div id="letterBox" onclick="closeLetter()">
+  <div class="letter">
+    <h2>💌 Dear Eman</h2>
+    <p>
+      You are really special to me ❤️<br><br>
+      I may not express it every time, but you matter a lot.<br><br>
+      Every moment with you is a beautiful memory ✨<br><br>
+      Happy Birthday 🎂💖<br><br>
+      — Someone who cares for you
+    </p>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="palpal.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function start(){
+  document.getElementById("startScreen").style.display="none";
+
+  document.getElementById("left").classList.add("openLeft");
+  document.getElementById("right").classList.add("openRight");
+
+  document.getElementById("music").play();
+
+  setTimeout(()=>{
+    document.getElementById("message").style.opacity=1;
+    document.getElementById("letterBtn").style.display="block";
+  },2000);
+
+  createHearts();
+}
+
+/* Love Letter */
+function openLetter(){
+  document.getElementById("letterBox").style.display="flex";
+}
+
+function closeLetter(){
+  document.getElementById("letterBox").style.display="none";
+}
+
+/* Hearts Animation */
+function createHearts(){
+  for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.bottom="-50px";
+    h.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(h);
+  }
+}
+
+</script>
+
+</body>
+</html>
